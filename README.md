@@ -78,8 +78,8 @@ Pastikan sistem Anda telah terpasang:
 ### Langkah 1: Kloning Repositori
 Kloning repositori proyek ini ke komputer Anda:
 ```bash
-git clone https://github.com/fajarghifar/inventory-management-system.git
-cd inventory-management-system
+git clone https://github.com/velora-1d/Inventory-Management-Sietem.git
+cd Inventory-Management-Sietem
 ```
 
 ### Langkah 2: Cara Instalasi Otomatis (Direkomendasikan)
