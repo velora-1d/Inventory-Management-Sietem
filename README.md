@@ -4,8 +4,8 @@
 
 ![Velora Banner](https://img.shields.io/badge/Project_by-Velora-purple?style=for-the-badge)
 ![Developer](https://img.shields.io/badge/Developer-Mahin_Utsman_Nawawi%2C_S.H.-blue?style=for-the-badge)
-![Laravel Version](https://img.shields.io/badge/Laravel-12.x-red?style=for-the-badge&logo=laravel)
-![PHP Version](https://img.shields.io/badge/PHP-%5E8.2-777BB4?style=for-the-badge&logo=php)
+![Laravel Version](https://img.shields.io/badge/Laravel-13.x-red?style=for-the-badge&logo=laravel)
+![PHP Version](https://img.shields.io/badge/PHP-%5E8.3-777BB4?style=for-the-badge&logo=php)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
 </div>
@@ -14,7 +14,7 @@
 
 Sistem Manajemen Inventaris (Inventory Management System) adalah aplikasi berbasis web enterprise-grade yang dirancang untuk mengelola stok barang, transaksi penjualan (POS), pembelian ke supplier, pencatatan arus kas keuangan (buku kas), serta laporan analitik secara real-time. 
 
-Proyek ini dibangun secara khusus untuk **Velora** dan dikembangkan sepenuhnya oleh **Mahin Utsman Nawawi, S.H.** menggunakan teknologi modern Laravel 12 dan TALL Stack (Tailwind, Alpine, Laravel, Livewire).
+Proyek ini dibangun secara khusus untuk **Velora** dan dikembangkan sepenuhnya oleh **Mahin Utsman Nawawi, S.H.** menggunakan Laravel 13, PHP 8.3, Livewire, Alpine.js, dan Tailwind CSS.
 
 ---
 
@@ -52,13 +52,13 @@ Berikut adalah daftar menu utama yang terdapat pada sidebar aplikasi beserta fun
 
 Sistem ini didesain menggunakan teknologi terkini untuk menjamin performa dan skalabilitas tinggi:
 
-*   **Backend Framework:** Laravel 12.x
-*   **Frontend Reactivity:** Livewire 3 + Alpine.js
+*   **Backend Framework:** Laravel 13.x
+*   **Frontend Reactivity:** Livewire + Alpine.js
 *   **UI & CSS Framework:** Tailwind CSS (Desain modern terinspirasi oleh Shadcn UI)
 *   **Tabel Data:** Livewire PowerGrid (Dilengkapi pencarian instan dan AJAX filter)
 *   **Visualisasi Data:** ApexCharts
 *   **Paket Icon:** Blade Heroicons
-*   **Database:** SQLite (default) / MySQL
+*   **Database:** PostgreSQL (konfigurasi bawaan proyek melalui `.env.example`)
 
 ---
 
@@ -68,10 +68,10 @@ Ikuti langkah-langkah di bawah ini untuk memasang proyek ini di komputer lokal A
 
 ### Prasyarat Sebelum Instalasi
 Pastikan sistem Anda telah terpasang:
-*   PHP >= 8.2
+*   PHP >= 8.3
 *   Composer
 *   Node.js (versi LTS direkomendasikan) & NPM
-*   Database (SQLite / MySQL)
+*   PostgreSQL
 
 ---
 
@@ -83,7 +83,7 @@ cd Inventory-Management-Sietem
 ```
 
 ### Langkah 2: Cara Instalasi Otomatis (Direkomendasikan)
-Proyek ini menyediakan script setup otomatis di `composer.json` yang akan melakukan instalasi dependensi PHP & JS, menyalin konfigurasi `.env`, membuat kunci aplikasi, dan menjalankan migrasi database:
+Proyek ini menyediakan script setup otomatis di `composer.json` untuk memasang dependensi PHP, menyalin konfigurasi `.env`, membuat application key, menjalankan migrasi database, serta memasang dan membangun asset frontend:
 ```bash
 composer run setup
 ```
@@ -108,22 +108,18 @@ Jika Anda ingin melakukan konfigurasi langkah demi langkah secara manual, silaka
    php artisan key:generate
    ```
 
-4. **Konfigurasi Database:**
-   Buka file `.env` di editor teks Anda. Jika Anda ingin menggunakan SQLite (default), pastikan konfigurasinya seperti berikut:
+4. **Konfigurasi Database PostgreSQL:**
+   Proyek ini menggunakan PostgreSQL sebagai konfigurasi database bawaan. Buat database dan user PostgreSQL, lalu sesuaikan nilai berikut di file `.env`:
    ```env
-   DB_CONNECTION=sqlite
-   ```
-   *Catatan: Pastikan file `database/database.sqlite` sudah dibuat atau biarkan aplikasi membuatnya saat migrasi.*
-
-   Jika Anda ingin menggunakan MySQL, ubah konfigurasinya menjadi:
-   ```env
-   DB_CONNECTION=mysql
+   DB_CONNECTION=pgsql
    DB_HOST=127.0.0.1
-   DB_PORT=3306
-   DB_DATABASE=nama_database_anda
-   DB_USERNAME=username_mysql_anda
-   DB_PASSWORD=password_mysql_anda
+   DB_PORT=5432
+   DB_DATABASE=inventory_db
+   DB_USERNAME=inventory_user
+   DB_PASSWORD=password_database_anda
+   DB_SSLMODE=require
    ```
+   Sesuaikan host, nama database, user, password, dan SSL mode dengan lingkungan Anda. Untuk PostgreSQL lokal tanpa SSL, gunakan `DB_SSLMODE=prefer` atau hapus pengaturan tersebut sesuai konfigurasi server.
 
    > **Catatan:** Untuk koneksi MySQL dengan SSL (seperti TiDB Cloud), tambahkan juga:
    > ```env
