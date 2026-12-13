@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-13",
+  "timezone": "Asia/Jakarta",
+  "product": "Velora-Inventory-Pro",
+  "scope": "unauthenticated local preview only",
+  "http": {
+    "route": "/login",
+    "status": 200
+  },
+  "page_errors": [],
+  "assets": {
+    "ui-preview.png": {
+      "width": 1440,
+      "height": 1000,
+      "sha256": "2a1ff8fa81467ddccddc41638bc297eb28dc03b5cabe25dda19b2596459d3c5a"
+    },
+    "stack-diagram.png": {
+      "width": 2000,
+      "height": 1080,
+      "sha256": "857d873d1663720c68f223775ad272a6be37507cd8fb6ad5456842e753cca9b2"
+    }
+  },
+  "checks": [],
+  "source_commit": "6c969de967d82bea9dffdb6107bebe81f62da7a0"
+}

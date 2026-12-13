@@ -1,4 +1,4 @@
-# 📦 Inventory Management System (Sistem Manajemen Inventaris)
+# Velora Inventory Pro
 
 <div align="center">
 
@@ -18,9 +18,31 @@ Proyek ini dibangun secara khusus untuk **Velora** dan dikembangkan sepenuhnya o
 
 ---
 
-## 👥 Profil Proyek & Identitas Brand
+## Preview aplikasi dan stack
 
-*   **Brand / Publisher:** **Velora ID** — *Your Digital Solution Partner*
+Tampilan `/login` diambil dari aplikasi lokal pada 13 Desember 2026, tanpa login atau data operasional. Integrasi eksternal dan alur setelah login belum diuji pada preview ini.
+
+![Preview Velora Inventory Pro](docs/assets/ui-preview.png)
+
+### Stack diagram
+
+![Stack Velora Inventory Pro](docs/assets/stack-diagram.png)
+
+Diagram menunjukkan dependensi yang dideklarasikan di `package.json` dan `composer.json`. Garis putus-putus menunjukkan hubungan dependensi, bukan bukti panggilan runtime atau deployment.
+
+| Komponen | Versi/rentang pada manifest |
+|---|---|
+| Alpine.js | `^3.4.2` |
+| Laravel | `^13.0` |
+| Eloquent | `^13.0` |
+| Tailwind CSS | `^3.1.0` |
+| Vite | `^7.0.7` |
+
+Lihat [hasil verifikasi preview](docs/VERIFICATION.md) dan [sumber aset diagram](docs/ASSET-SOURCES.md). Folder paket ini bernama `Velora-Inventory-Pro`; nama remote GitHub pada panduan clone mengikuti repositori asal.
+
+## Profil Proyek & Identitas Brand
+
+*   **Brand / Publisher:** **Velora ID** - *Your Digital Solution Partner*
 *   **Website:** https://ve-lora.my.id
 *   **GitHub:** https://github.com/velora-1d
 *   **WhatsApp:** 085117776596
@@ -31,7 +53,7 @@ Proyek ini dibangun secara khusus untuk **Velora** dan dikembangkan sepenuhnya o
 
 ---
 
-## 🌟 Daftar Modul & Menu Sidebar
+## Daftar Modul & Menu Sidebar
 
 Berikut adalah daftar menu utama yang terdapat pada sidebar aplikasi beserta fungsi dan rute teknisnya:
 
@@ -53,7 +75,7 @@ Berikut adalah daftar menu utama yang terdapat pada sidebar aplikasi beserta fun
 
 ---
 
-## 🛠️ Stack Teknologi
+## Stack Teknologi
 
 Sistem ini didesain menggunakan teknologi terkini untuk menjamin performa dan skalabilitas tinggi:
 
@@ -67,7 +89,7 @@ Sistem ini didesain menggunakan teknologi terkini untuk menjamin performa dan sk
 
 ---
 
-## 🚀 Panduan Instalasi & Setup
+## Panduan Instalasi & Setup
 
 Ikuti langkah-langkah di bawah ini untuk memasang proyek ini di komputer lokal Anda.
 
@@ -162,7 +184,9 @@ Jika Anda ingin melakukan konfigurasi langkah demi langkah secara manual, silaka
 5. **Jalankan Migrasi Database dan Seed Data:**
    Perintah ini akan membuat semua tabel database dan mengisi data contoh bawaan (produk, kategori, mata uang, dan akun admin):
    ```bash
-   php artisan migrate:fresh --seed
+   php artisan migrate
+# Opsional, hanya setelah meninjau seeder pada database demo kosong:
+# php artisan db:seed
    ```
 
 6. **Buat Symbolic Link untuk Media / Upload:**
@@ -190,7 +214,7 @@ Akses sistem di browser Anda melalui alamat: **`http://localhost:8000`** atau **
 
 ---
 
-## 🔑 Informasi Akun Demo / Default
+## Informasi Akun Demo / Default
 
 Gunakan akun berikut untuk masuk ke dashboard sistem pertama kali setelah menjalankan seeder:
 
@@ -199,20 +223,20 @@ Gunakan akun berikut untuk masuk ke dashboard sistem pertama kali setelah menjal
 
 ---
 
-## 🧪 Pengujian (Testing)
+## Pengujian (Testing)
 
 Pastikan ekstensi PHP `pdo_sqlite` (untuk konfigurasi default `phpunit.xml` in-memory) atau database testing PostgreSQL/MySQL tersedia, lalu jalankan:
 ```bash
 php artisan test
 ```
 
-## 🔒 Catatan Keamanan Produksi
+## Catatan Keamanan Produksi
 
 - Gunakan `.env.example` sebagai template dan jangan pernah menyimpan `.env` asli atau kredensial ke dalam kontrol versi.
 - Di lingkungan `production`, pastikan `APP_DEBUG=false`, `LOG_VIEWER_ENABLED=false` (kecuali diperlukan dengan proteksi akses), dan `SEED_DEFAULT_ADMIN_PASSWORD` diisi dengan password kuat bila menjalankan `UserSeeder`.
 - Atur `VERAPAY_WEBHOOK_SECRET` / `PAKASIR_API_KEY` / `MIDTRANS_SERVER_KEY` / `XENDIT_CALLBACK_TOKEN` melalui environment variable atau Settings terenkripsi sesuai gateway aktif.
 
-## 📝 Lisensi & Dukungan
+## Lisensi & Dukungan
 
 - Ketentuan lisensi komersial (draft, menunggu persetujuan pemilik) tersedia pada [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md).
 - Atribusi pustaka open-source pihak ketiga tercantum pada [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
@@ -225,5 +249,15 @@ php artisan test
 ---
 
 <div align="center">
-  <p><b>Velora ID</b> — Your Digital Solution Partner · Bandung, Indonesia</p>
+  <p><b>Velora ID</b> - Your Digital Solution Partner · Bandung, Indonesia</p>
 </div>
+
+## Deployment
+
+Bangun aset dengan `npm run build`, arahkan document root web server ke `public/`, dan atur environment produksi dengan `APP_DEBUG=false`. Siapkan ekstensi database yang sesuai, storage, queue, dan HTTPS. Terapkan migrasi melalui prosedur rilis setelah backup. Jangan gunakan akun demo untuk operasi produksi.
+
+## Troubleshooting
+
+- `could not find driver`: aktifkan driver PDO yang sesuai dengan `DB_CONNECTION`.
+- Aset tidak termuat: jalankan build dan periksa `public/build/manifest.json` serta document root.
+- Error permission: periksa hak akses `storage/` dan `bootstrap/cache/` untuk user web server.
