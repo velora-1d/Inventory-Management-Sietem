@@ -2,11 +2,11 @@
 
 <div align="center">
 
-![Velora Banner](https://img.shields.io/badge/Project_by-Velora-purple?style=for-the-badge)
-![Developer](https://img.shields.io/badge/Developer-Mahin_Utsman_Nawawi%2C_S.H.-blue?style=for-the-badge)
+![Velora ID Banner](https://img.shields.io/badge/Project_by-Velora_ID-blue?style=for-the-badge)
+![Developer](https://img.shields.io/badge/Developer-Mahin_Utsman_Nawawi%2C_S.H.-0284c7?style=for-the-badge)
 ![Laravel Version](https://img.shields.io/badge/Laravel-13.x-red?style=for-the-badge&logo=laravel)
 ![PHP Version](https://img.shields.io/badge/PHP-%5E8.3-777BB4?style=for-the-badge&logo=php)
-![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+![License](https://img.shields.io/badge/License-Commercial_(Draft)-1d4ed8?style=for-the-badge)
 
 </div>
 
@@ -18,11 +18,16 @@ Proyek ini dibangun secara khusus untuk **Velora** dan dikembangkan sepenuhnya o
 
 ---
 
-## 👥 Profil Proyek
+## 👥 Profil Proyek & Identitas Brand
 
-*   **Pemilik / Publisher:** **Velora**
+*   **Brand / Publisher:** **Velora ID** — *Your Digital Solution Partner*
+*   **Website:** https://ve-lora.my.id
+*   **GitHub:** https://github.com/velora-1d
+*   **WhatsApp:** 085117776596
+*   **Email:** velora648@gmail.com
+*   **Domisili:** Bandung, Indonesia
 *   **Lead Developer:** **Mahin Utsman Nawawi, S.H.**
-*   **Tujuan:** Menyediakan sistem kasir (POS) dan pengelolaan gudang yang modern, cepat, akurat, dan mudah digunakan untuk mendukung efisiensi operasional bisnis.
+*   **Tujuan:** Menyediakan sistem kasir (POS), ledger stok multi-gudang, pengadaan (procurement 3-way match), manajemen kerja, dan pelaporan keuangan yang modern, akurat, dan aman.
 
 ---
 
@@ -194,11 +199,31 @@ Gunakan akun berikut untuk masuk ke dashboard sistem pertama kali setelah menjal
 
 ---
 
-## 📝 Lisensi
-Proyek ini didistribusikan di bawah lisensi **MIT License**. Lihat file [LICENSE](LICENSE) untuk informasi lebih lanjut.
+## 🧪 Pengujian (Testing)
+
+Pastikan ekstensi PHP `pdo_sqlite` (untuk konfigurasi default `phpunit.xml` in-memory) atau database testing PostgreSQL/MySQL tersedia, lalu jalankan:
+```bash
+php artisan test
+```
+
+## 🔒 Catatan Keamanan Produksi
+
+- Gunakan `.env.example` sebagai template dan jangan pernah menyimpan `.env` asli atau kredensial ke dalam kontrol versi.
+- Di lingkungan `production`, pastikan `APP_DEBUG=false`, `LOG_VIEWER_ENABLED=false` (kecuali diperlukan dengan proteksi akses), dan `SEED_DEFAULT_ADMIN_PASSWORD` diisi dengan password kuat bila menjalankan `UserSeeder`.
+- Atur `VERAPAY_WEBHOOK_SECRET` / `PAKASIR_API_KEY` / `MIDTRANS_SERVER_KEY` / `XENDIT_CALLBACK_TOKEN` melalui environment variable atau Settings terenkripsi sesuai gateway aktif.
+
+## 📝 Lisensi & Dukungan
+
+- Ketentuan lisensi komersial (draft, menunggu persetujuan pemilik) tersedia pada [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md).
+- Atribusi pustaka open-source pihak ketiga tercantum pada [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+- Dukungan & konsultasi resmi **Velora ID**:
+  - Website: https://ve-lora.my.id
+  - WhatsApp: 085117776596
+  - Email: velora648@gmail.com
+  - Domisili: Bandung, Indonesia
 
 ---
 
 <div align="center">
-  <p>Dibuat dengan ❤️ untuk <b>Velora</b> oleh <b>Mahin Utsman Nawawi, S.H.</b></p>
+  <p><b>Velora ID</b> — Your Digital Solution Partner · Bandung, Indonesia</p>
 </div>
