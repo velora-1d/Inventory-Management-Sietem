@@ -1,8 +1,11 @@
+<p align="center">
+  <img src="docs/assets/velora-logo.jpg" alt="Velora ID" width="180" />
+</p>
+
 # Velora Inventory Pro
 
 <div align="center">
 
-![Velora ID Banner](https://img.shields.io/badge/Project_by-Velora_ID-blue?style=for-the-badge)
 ![Developer](https://img.shields.io/badge/Developer-Mahin_Utsman_Nawawi%2C_S.H.-0284c7?style=for-the-badge)
 ![Laravel Version](https://img.shields.io/badge/Laravel-13.x-red?style=for-the-badge&logo=laravel)
 ![PHP Version](https://img.shields.io/badge/PHP-%5E8.3-777BB4?style=for-the-badge&logo=php)
