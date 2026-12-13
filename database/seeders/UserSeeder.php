@@ -13,12 +13,21 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
+        $configuredPassword = env('SEED_DEFAULT_ADMIN_PASSWORD');
+
+        if (app()->isProduction() && empty($configuredPassword)) {
+            $this->command?->warn('Skipping default admin seeding in production without SEED_DEFAULT_ADMIN_PASSWORD.');
+            return;
+        }
+
+        $password = ! empty($configuredPassword) ? (string) $configuredPassword : 'password';
+
         $admin = User::firstOrCreate(
             ['email' => 'admin@admin.com'],
             [
                 'name' => 'admin',
                 'username' => 'admin',
-                'password' => Hash::make('password'),
+                'password' => Hash::make($password),
             ]
         );
 

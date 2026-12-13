@@ -308,7 +308,8 @@ class ReportingService
 
             fwrite($handle, "\xEF\xBB\xBF");
             foreach ($rows as $row) {
-                fputcsv($handle, $row);
+                $sanitizedRow = array_map(fn ($cell) => $this->sanitizeCsvCell($cell), $row);
+                fputcsv($handle, $sanitizedRow);
             }
             fclose($handle);
         }, $filename, [
@@ -396,6 +397,22 @@ class ReportingService
         }
 
         return $rows;
+    }
+
+    /**
+     * Prevent CSV formula injection when opened in spreadsheet applications.
+     */
+    private function sanitizeCsvCell(mixed $value): mixed
+    {
+        if (! is_string($value) || $value === '') {
+            return $value;
+        }
+
+        if (in_array($value[0], ['=', '+', '-', '@', "\t", "\r"], true)) {
+            return "'" . $value;
+        }
+
+        return $value;
     }
 
     /**

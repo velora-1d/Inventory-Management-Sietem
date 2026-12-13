@@ -288,15 +288,33 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Internal APIs (AJAX)
     // =========================================================================
     Route::prefix('ajax')->name('ajax.')->group(function () {
-        Route::get('products/barcode/{code}', [BarcodeLookupController::class, 'lookup'])->name('products.barcode');
-        Route::post('products', [\App\Http\Controllers\Api\ProductController::class, 'search'])->name('products.search');
-        Route::post('suppliers', [\App\Http\Controllers\Api\SupplierController::class, 'search'])->name('suppliers.search');
-        Route::post('customers', [\App\Http\Controllers\Api\CustomerController::class, 'search'])->name('customers.search');
-        Route::post('customers/store', [\App\Http\Controllers\Api\CustomerController::class, 'store'])->name('customers.store');
-        Route::post('categories', [\App\Http\Controllers\Api\CategoryController::class, 'search'])->name('categories.search');
-        Route::post('units', [\App\Http\Controllers\Api\UnitController::class, 'search'])->name('units.search');
-        Route::post('users', [\App\Http\Controllers\Api\UserController::class, 'search'])->name('users.search');
-        Route::post('finance-categories', [\App\Http\Controllers\Api\FinanceCategoryController::class, 'search'])->name('finance-categories.search');
+        Route::get('products/barcode/{code}', [BarcodeLookupController::class, 'lookup'])
+            ->middleware('permission:pos.access|inventory.view|purchases.view|master.view')
+            ->name('products.barcode');
+        Route::post('products', [\App\Http\Controllers\Api\ProductController::class, 'search'])
+            ->middleware('permission:pos.access|inventory.view|purchases.view|master.view')
+            ->name('products.search');
+        Route::post('suppliers', [\App\Http\Controllers\Api\SupplierController::class, 'search'])
+            ->middleware('permission:purchases.view|master.view')
+            ->name('suppliers.search');
+        Route::post('customers', [\App\Http\Controllers\Api\CustomerController::class, 'search'])
+            ->middleware('permission:pos.access|orders.view|master.view')
+            ->name('customers.search');
+        Route::post('customers/store', [\App\Http\Controllers\Api\CustomerController::class, 'store'])
+            ->middleware('permission:pos.access|master.manage')
+            ->name('customers.store');
+        Route::post('categories', [\App\Http\Controllers\Api\CategoryController::class, 'search'])
+            ->middleware('permission:master.view|pos.access|inventory.view')
+            ->name('categories.search');
+        Route::post('units', [\App\Http\Controllers\Api\UnitController::class, 'search'])
+            ->middleware('permission:master.view|pos.access|inventory.view')
+            ->name('units.search');
+        Route::post('users', [\App\Http\Controllers\Api\UserController::class, 'search'])
+            ->middleware('permission:users.view|work.assign|work.manage|orders.view')
+            ->name('users.search');
+        Route::post('finance-categories', [\App\Http\Controllers\Api\FinanceCategoryController::class, 'search'])
+            ->middleware('permission:finance.view|finance.manage')
+            ->name('finance-categories.search');
     });
 });
 
