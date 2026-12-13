@@ -1,31 +1,70 @@
 {
-  "date": "2026-12-13",
-  "timezone": "Asia/Jakarta",
+  "date": "2026-12-14",
   "product": "Velora-Inventory-Pro",
-  "scope": "unauthenticated local preview only",
-  "http": {
-    "route": "/login",
-    "status": 200
+  "scope": "local main-feature documentation preview",
+  "status": "CAPTURED",
+  "source_commit": "fa56dd29e31e9de2d7019ef176e9f9436c47a3bc",
+  "browser": "Chromium via Playwright",
+  "viewport": {
+    "width": 1600,
+    "height": 1000
   },
-  "page_errors": [],
-  "assets": {
-    "ui-preview.png": {
-      "width": 1440,
+  "screens": [
+    {
+      "route": "/dashboard",
+      "file": "overview.png",
+      "status": 200,
+      "title": "Overview",
+      "width": 1600,
       "height": 1000,
-      "sha256": "2a1ff8fa81467ddccddc41638bc297eb28dc03b5cabe25dda19b2596459d3c5a"
+      "sha256": "01582f04acd54519babaacf044010075f8a46af06d96fb11b89eae0074c4d405"
     },
-    "stack-diagram.png": {
-      "width": 2000,
-      "height": 1080,
-      "sha256": "857d873d1663720c68f223775ad272a6be37507cd8fb6ad5456842e753cca9b2"
+    {
+      "route": "/master/products",
+      "file": "feature-main.png",
+      "status": 200,
+      "title": "Main feature",
+      "width": 1600,
+      "height": 1000,
+      "sha256": "6495281ce50b03c5b36c991be2c37f6f6769b9de710e73cf52a9afc8c844ab82"
+    },
+    {
+      "route": "/sales/create",
+      "file": "feature-result.png",
+      "status": 200,
+      "title": "Data management",
+      "width": 1600,
+      "height": 1000,
+      "sha256": "5b41e312ab450d5c66a4c5dcb776ab11ccc12691970ec441ce1123a7c4451522"
     }
-  },
-  "checks": [],
-  "source_commit": "6c969de967d82bea9dffdb6107bebe81f62da7a0",
-  "brand_logo": {
-    "path": "docs/assets/velora-logo.jpg",
-    "mime_type": "image/jpeg",
-    "sha256": "6855e36ca08b4fa8c8f6432546a8f82553f4f07e367127943b8b94a638fad6db",
-    "source": "Owner-provided logo 1 velora.jpg; copied unchanged"
+  ],
+  "page_errors": [],
+  "authentication": "regular login form",
+  "database": "isolated local sandbox; no production data",
+  "limitations": [
+    "Migrations and existing demo seed succeeded against private PostgreSQL. Product master data and POS rendered; there are no completed demo sales in the current dashboard. Checkout/payment completion was not tested."
+  ],
+  "qa_status_revalidated": false,
+  "production_integrations_verified": false,
+  "visual_review": "contact-sheet inspection; no screenshot retouching",
+  "previous_preview": {
+    "date": "2026-12-13",
+    "scope": "unauthenticated local preview only",
+    "http": {
+      "route": "/login",
+      "status": 200
+    },
+    "assets": {
+      "ui-preview.png": {
+        "width": 1440,
+        "height": 1000,
+        "sha256": "2a1ff8fa81467ddccddc41638bc297eb28dc03b5cabe25dda19b2596459d3c5a"
+      },
+      "stack-diagram.png": {
+        "width": 2000,
+        "height": 1080,
+        "sha256": "857d873d1663720c68f223775ad272a6be37507cd8fb6ad5456842e753cca9b2"
+      }
+    }
   }
 }
